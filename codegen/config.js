@@ -6,7 +6,7 @@ export default {
   // reproducible and an upstream edit never reaches the roster unreviewed; bump `ref` deliberately.
   upstreamSpec: {
     repo: 'Repliers-io/api-docs',
-    ref: 'b14227824729f226a94f9e045a0f7474c632c0a0', // 2026-12-03, api-docs PR #5
+    ref: 'abd741c9556caccd442f524ce4aec532753fa069', // 2026-12-03, api-docs main (PR #5 squash)
     path: 'bundled_docs/repliers.json',
   },
 
