@@ -31,6 +31,24 @@
         "operationId": "getting-started-with-your-api",
         "parameters": [
           {
+            "name": "activeMaxListDate",
+            "in": "query",
+            "description": "Filters active listings that were listed on or before the supplied value. With <code>status=A&status=U</code> it applies to the active listings only; with <code>status=U</code> alone it is ignored. Date format: <code>YYYY-MM-DD</code>",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "activeMinListDate",
+            "in": "query",
+            "description": "Filters active listings that were listed on or after the supplied value. With <code>status=A&status=U</code> it applies to the active listings only; with <code>status=U</code> alone it is ignored. Date format: <code>YYYY-MM-DD</code>",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
             "name": "addressKey",
             "in": "query",
             "description": "The address key of the property. Please see the address object of a listing to understand how the address key is constructed",
@@ -8186,6 +8204,7 @@
             "schema": {
               "type": "integer",
               "minimum": 1,
+              "maximum": 300,
               "default": 100
             }
           },
@@ -8197,6 +8216,7 @@
             "schema": {
               "type": "integer",
               "minimum": 1,
+              "maximum": 100000,
               "default": 1
             }
           },
@@ -8548,6 +8568,23 @@
                 "maxLength": 100
               }
             }
+          },
+          {
+            "name": "apn",
+            "in": "query",
+            "description": "Filters locations by Assessor's Parcel Number (APN). Applies to public-record property locations (`type=property`, `source=PublicRecord`) and matches against the `publicRecord.apn` field in the response.\n\nMatching is exact and case-sensitive: the value must be supplied exactly as it appears in `publicRecord.apn`, including any dashes, spaces or leading zeros. No normalization is applied.\n\nRepeat the parameter to supply multiple APNs, up to 50. A location is returned if its APN matches any of the supplied values.\n",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "maxItems": 50,
+              "items": {
+                "type": "string",
+                "maxLength": 50
+              }
+            },
+            "example": [
+              "0212380530003"
+            ]
           }
         ],
         "responses": {
@@ -10229,6 +10266,7 @@
             "schema": {
               "type": "integer",
               "minimum": 1,
+              "maximum": 300,
               "default": 100
             }
           },
@@ -10240,6 +10278,7 @@
             "schema": {
               "type": "integer",
               "minimum": 1,
+              "maximum": 100000,
               "default": 1
             }
           },
@@ -10591,6 +10630,23 @@
                 "maxLength": 100
               }
             }
+          },
+          {
+            "name": "apn",
+            "in": "query",
+            "description": "Filters locations by Assessor's Parcel Number (APN). Applies to public-record property locations (`type=property`, `source=PublicRecord`) and matches against the `publicRecord.apn` field in the response.\n\nMatching is exact and case-sensitive: the value must be supplied exactly as it appears in `publicRecord.apn`, including any dashes, spaces or leading zeros. No normalization is applied.\n\nRepeat the parameter to supply multiple APNs, up to 50. A location is returned if its APN matches any of the supplied values.\n",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "maxItems": 50,
+              "items": {
+                "type": "string",
+                "maxLength": 50
+              }
+            },
+            "example": [
+              "0212380530003"
+            ]
           }
         ],
         "requestBody": {
@@ -16495,6 +16551,7 @@
           {
             "name": "lastStatus",
             "in": "query",
+            "deprecated": true,
             "description": "If specified filters matches whose last status is one of the supplied values. Repeat the parameter to supply multiple values.<br/><br/>Allowed values:<br/><br/><code>Sus</code>, <code>Exp</code>, <code>Sld</code>, <code>Ter</code>, <code>Dft</code>, <code>Lsd</code>, <code>Sc</code>, <code>Lc</code>, <code>Pc</code>, <code>Ext</code>, <code>New</code>, <code>Sce</code>, <code>Cs</code>, <code>Lce</code>, <code>Inc</code>",
             "schema": {
               "type": "array",
@@ -16560,6 +16617,7 @@
           {
             "name": "status",
             "in": "query",
+            "deprecated": true,
             "description": "If not specified returns both available and unavailable listings. If specified limits results to specified status.<br/><br/>Allowed values:<br/><br/><code>A</code>,<code>U</code>",
             "schema": {
               "type": "string"
@@ -16993,6 +17051,7 @@
           {
             "name": "status",
             "in": "query",
+            "deprecated": true,
             "description": "If not specified returns both available and unavailable listings. If specified limits results to specified status.<br/><br/>Allowed values:<br/><br/><code>A</code>,<code>U</code>",
             "schema": {
               "type": "string",
@@ -17005,6 +17064,7 @@
           {
             "name": "lastStatus",
             "in": "query",
+            "deprecated": true,
             "description": "If specified filters matches whose last status is one of the supplied values. Repeat the parameter to supply multiple values.<br/><br/>Allowed values:<br/><br/><code>Sus</code>, <code>Exp</code>, <code>Sld</code>, <code>Ter</code>, <code>Dft</code>, <code>Lsd</code>, <code>Sc</code>, <code>Lc</code>, <code>Pc</code>, <code>Ext</code>, <code>New</code>, <code>Sce</code>, <code>Cs</code>, <code>Lce</code>, <code>Inc</code>",
             "schema": {
               "type": "array",

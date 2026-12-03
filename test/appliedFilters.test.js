@@ -62,6 +62,15 @@ test("parameters /listings gained in the 2026-10-08 spec are not flagged as disc
   assert.deepEqual(f.unrecognized, []);
 });
 
+// /listings applies both params, but they were missing from the spec, so cards like cv0Gwg8q
+// ("active listings … listed since November 15") reported them as discarded.
+test("activeMinListDate and activeMaxListDate are not flagged as discarded", () => {
+  const f = parseAppliedFilters(
+    "https://api.repliers.io/listings?status=A&activeMinListDate=2026-11-15&activeMaxListDate=2026-11-20"
+  );
+  assert.deepEqual(f.unrecognized, []);
+});
+
 test("unrecognized is always an array, so agents can rely on the key", () => {
   assert.deepEqual(parseAppliedFilters("https://api.repliers.io/listings?city=Toronto").unrecognized, []);
 });

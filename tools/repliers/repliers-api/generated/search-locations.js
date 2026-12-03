@@ -38,6 +38,7 @@ const executeFunction = async (args) => {
   if (args.schoolLevel != null) [args.schoolLevel].flat().forEach(v => url.searchParams.append('schoolLevel', String(v)));
   if (args.privateSchoolAffiliation != null) [args.privateSchoolAffiliation].flat().forEach(v => url.searchParams.append('privateSchoolAffiliation', String(v)));
   if (args.schoolDistrictName != null) [args.schoolDistrictName].flat().forEach(v => url.searchParams.append('schoolDistrictName', String(v)));
+  if (args.apn != null) [args.apn].flat().forEach(v => url.searchParams.append('apn', String(v)));
 
   const finalUrl = url.toString();
 
@@ -168,12 +169,14 @@ export const apiTool = {
           "resultsPerPage": {
             "type": "integer",
             "minimum": 1,
+            "maximum": 300,
             "default": 100,
             "description": "The number of locations to return per page. Values above 300 (or above the limit configured for your account) are not rejected; they are capped to that limit."
           },
           "pageNum": {
             "type": "integer",
             "minimum": 1,
+            "maximum": 100000,
             "default": 1,
             "description": "The page number to return. For example, with 100 results per page, specifying pageNum=2 returns results 101–200. Paging is limited to the first 100,000 results, so pageNum multiplied by resultsPerPage must not exceed 100,000. A pageNum more than one page past the last page of results is rejected with a 400 error."
           },
@@ -300,6 +303,15 @@ export const apiTool = {
               "maxLength": 100
             },
             "description": "Filters locations by school district name. Applies to locations with `type=school`."
+          },
+          "apn": {
+            "type": "array",
+            "maxItems": 50,
+            "items": {
+              "type": "string",
+              "maxLength": 50
+            },
+            "description": "Filters locations by Assessor's Parcel Number (APN). Applies to public-record property locations (`type=property`, `source=PublicRecord`) and matches against the `publicRecord.apn` field in the response.\n\nMatching is exact and case-sensitive: the value must be supplied exactly as it appears in `publicRecord.apn`, including any dashes, spaces or leading zeros. No normalization is applied.\n\nRepeat the parameter to supply multiple APNs, up to 50. A location is returned if its APN matches any of the supplied values.\n"
           }
         },
         required: [],
