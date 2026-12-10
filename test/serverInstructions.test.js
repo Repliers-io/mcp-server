@@ -110,8 +110,10 @@ test("both branches state what the server does NOT have", () => {
   const withTrelloText = buildServerInstructions();
   for (const text of [withoutTrello, withTrelloText]) {
     assert.match(text, /mortgage|rates/i);
-    assert.match(text, /say .*(you|we) (do not|don't) have|no such data|outside this server/i,
-      "must instruct an honest out-of-scope answer instead of general knowledge");
+    assert.match(text, /none of its tools provides, reply briefly that Repliers wasn't designed to help with that/,
+      "must give the out-of-scope reply, scoped to requests no tool covers");
+    assert.match(text, /never answer it from general knowledge/,
+      "must instruct the out-of-scope reply instead of general knowledge");
   }
 });
 
