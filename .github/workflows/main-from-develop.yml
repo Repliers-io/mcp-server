@@ -1,0 +1,31 @@
+# Required status check for PRs into main: every commit in the PR must
+# already be on develop, so main never gets work that skipped develop.
+# Make `commits-on-develop` a required check in the main ruleset.
+name: main-from-develop
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+
+jobs:
+  commits-on-develop:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: PR head must already be on develop
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          git fetch --no-tags origin develop
+          if git merge-base --is-ancestor "$HEAD_SHA" origin/develop; then
+            echo "OK: every commit in this PR is on develop."
+          else
+            echo "::error::This PR has commits that are not on develop. Merge them into develop first, then open develop -> main."
+            exit 1
+          fi

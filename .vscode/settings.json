@@ -21,5 +21,6 @@
     "*": true,
     "json": true
   },
-  "git.addAICoAuthor": "off"
+  "git.addAICoAuthor": "off",
+  "chat.fontSize": 14
 }
