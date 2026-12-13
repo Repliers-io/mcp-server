@@ -1,6 +1,6 @@
 # Repliers MCP Server — Agent Instructions
 
-MCP server exposing the Repliers MLS API to AI agents (claude.ai connectors, IDE agents, custom clients). ESM, `@modelcontextprotocol/sdk`. One entry point, two transports: stdio (default) and Streamable HTTP (`node mcpServer.js --http`, served at both `/mcp` and `/` on `PORT`, default 3001). Node version is pinned in `.nvmrc` and `package.json#engines`; `.npmrc` sets `engine-strict`, `ignore-scripts`, `save-exact` and `min-release-age=7`, so lifecycle scripts never run on install and new dependencies get exact versions.
+MCP server exposing the Repliers MLS API to AI agents (claude.ai connectors, IDE agents, custom clients). ESM, `@modelcontextprotocol/sdk`. One entry point, two transports: stdio (default) and Streamable HTTP (`node mcpServer.js --http`, served at both `/mcp` and `/` on `PORT`, default 3001). Node version is pinned in `package.json#engines`; `.npmrc` sets `engine-strict`, `ignore-scripts`, `save-exact` and `min-release-age=7`, so lifecycle scripts never run on install and new dependencies get exact versions.
 
 Scripts are in `package.json`. `npm test` is fully offline — `fetch` is mocked and `test/helpers/` runs a fake authorization server in-process and spawns a real `--http` server against it — so a red suite is never "the API is down".
 
